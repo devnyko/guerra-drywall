@@ -1,0 +1,25 @@
+name: guerra
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 */6 * * *"
+
+jobs:
+  banda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: consumir banda
+        run: |
+          chmod +x copy/guerra/banda.sh
+          timeout 20400 ./copy/guerra/banda.sh 20 || true
+
+  pixel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: queimar pixel
+        run: |
+          chmod +x copy/guerra/queimar-pixel.sh
+          ./copy/guerra/queimar-pixel.sh 400
