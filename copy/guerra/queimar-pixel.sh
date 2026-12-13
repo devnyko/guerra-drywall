@@ -16,11 +16,21 @@ if [ -z "$FBCLID" ]; then
   echo "aviso: sem FBCLID — os eventos vão cair como NÃO ATRIBUÍDOS"
 fi
 
+# aceita lista separada por vírgula e sorteia um por evento
+sorteia() {
+  python3 -c "
+import random,sys
+l=[x.strip() for x in sys.argv[1].split(',') if x.strip()]
+print(random.choice(l)) if l else print('')
+" "$FBCLID"
+}
+
 cookie() {
   local ts=$(( $(date +%s) * 1000 + RANDOM ))
   local fbp="fb.1.${ts}.$(python3 -c 'import random;print(random.randint(10**9,10**10-1))')"
+  local id=$(sorteia)
   local c="_fbp=$fbp"
-  [ -n "$FBCLID" ] && c="$c; _fbc=fb.1.${ts}.${FBCLID}"
+  [ -n "$id" ] && c="$c; _fbc=fb.1.${ts}.${id}"
   printf '%s' "$c"
 }
 
