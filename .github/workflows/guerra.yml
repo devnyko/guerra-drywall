@@ -20,6 +20,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: queimar pixel
+        env:
+          FBCLID: ${{ vars.FBCLID }}
         run: |
           chmod +x copy/guerra/queimar-pixel.sh
-          ./copy/guerra/queimar-pixel.sh 400
+          FBCLID="$FBCLID" ./copy/guerra/queimar-pixel.sh 400
